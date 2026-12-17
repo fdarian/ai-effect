@@ -9,5 +9,6 @@ export default defineMeta({
 		'ui-streams',
 		'embeddings',
 		'reranking',
+		'decisions',
 	],
 });
