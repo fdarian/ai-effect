@@ -304,6 +304,23 @@ export const rerankCallbacks = (call: CallSpan) => ({
 		}),
 });
 
+export const decideCallbacks = (call: CallSpan) => ({
+	onStart: (event: StartEvent) => call.annotate(startAttributes(event)),
+	onEnd: (event: {
+		readonly usage: {
+			readonly inputTokens: UsageCount;
+			readonly outputTokens: UsageCount;
+		};
+		readonly response: { readonly id?: string; readonly modelId: string };
+	}) =>
+		call.annotate({
+			'gen_ai.response.id': event.response.id,
+			'gen_ai.response.model': event.response.modelId,
+			'gen_ai.usage.input_tokens': event.usage.inputTokens,
+			'gen_ai.usage.output_tokens': event.usage.outputTokens,
+		}),
+});
+
 /**
  * The SDK resolves aliased callbacks as `canonical ?? alias`, so the composed
  * object carries the tracing wrapper under the canonical key and clears the
