@@ -16,6 +16,7 @@ Every ai-effect call records an Effect span, so a slow or failing model call sho
 | `createUIMessageStream` | `ai-effect.createUIMessageStream` | internal |
 | `embed`, `embedMany` | `embeddings {modelId}` | client |
 | `rerank` | `rerank {modelId}` | client |
+| `experimental_decide` | `decide {modelId}` | client |
 | a tool's `execute` | `execute_tool {name}` | internal |
 
 Attributes follow the [OpenTelemetry GenAI semantic conventions](https://opentelemetry.io/docs/specs/semconv/gen-ai/):
@@ -28,6 +29,7 @@ Attributes follow the [OpenTelemetry GenAI semantic conventions](https://opentel
 | `gen_ai.response.id`, `gen_ai.response.model`, `gen_ai.response.finish_reasons` | text calls, once finished |
 | `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`, plus cache read, cache write and reasoning tokens when non-zero | text calls, once finished |
 | `gen_ai.usage.input_tokens`, `gen_ai.embeddings.dimension.count` | embeddings |
+| `gen_ai.response.id`, `gen_ai.response.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens` | decisions, once finished |
 | `gen_ai.tool.name`, `gen_ai.tool.call.id`, `gen_ai.tool.type`, `gen_ai.tool.description` | tool spans |
 | `error.type`, the [`AiError`](/concepts/errors) reason's `_tag` | any span that failed |
 

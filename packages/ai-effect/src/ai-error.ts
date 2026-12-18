@@ -75,6 +75,7 @@ export class AiError extends Data.TaggedError('ai-effect/AiError')<{
 		| 'embed'
 		| 'embedMany'
 		| 'rerank'
+		| 'decide'
 		| 'ToolLoopAgent.generate'
 		| 'ToolLoopAgent.stream'
 		| 'createUIMessageStream'

@@ -3,7 +3,7 @@ title: Introduction
 description: ai-effect wraps the Vercel AI SDK so its functions return Effects.
 ---
 
-ai-effect wraps the [AI SDK](https://ai-sdk.dev)'s `generateText`, `streamText`, `tool`, `ToolLoopAgent`, `embed`, `embedMany` and `rerank` so they return Effects, and streams become Effect `Stream`s. Callbacks and tool `execute` functions are Effects that can use your services, and a failed call fails with a typed [`AiError`](/concepts/errors) that says why. It also adds [UI message streams](/core/ui-streams) for chat UIs and [tracing](/observability/tracing) of every call.
+ai-effect wraps the [AI SDK](https://ai-sdk.dev)'s `generateText`, `streamText`, `tool`, `ToolLoopAgent`, `embed`, `embedMany`, `rerank` and `experimental_decide` so they return Effects, and streams become Effect `Stream`s. Callbacks and tool `execute` functions are Effects that can use your services, and a failed call fails with a typed [`AiError`](/concepts/errors) that says why. It also adds [UI message streams](/core/ui-streams) for chat UIs and [tracing](/observability/tracing) of every call.
 
 Use the AI SDK docs for options and result shapes: the wrapped functions take the same options, and return the same results except for `streamText` and `ToolLoopAgent.stream`. These docs cover only what changes.
 

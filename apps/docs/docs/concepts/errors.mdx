@@ -5,7 +5,7 @@ description: The AiError type, its seven reasons, and how to handle and retry th
 
 A failed call fails its Effect with an `AiError` (tag `ai-effect/AiError`), instead of the SDK's thrown errors. It has:
 
-- `method`: the function that failed: `'generateText'`, `'streamText'`, `'embed'`, `'embedMany'`, `'rerank'`, `'ToolLoopAgent.generate'`, `'ToolLoopAgent.stream'`, `'createUIMessageStream'` or `'createAgentUIStream'`
+- `method`: the function that failed: `'generateText'`, `'streamText'`, `'embed'`, `'embedMany'`, `'rerank'`, `'decide'`, `'ToolLoopAgent.generate'`, `'ToolLoopAgent.stream'`, `'createUIMessageStream'` or `'createAgentUIStream'`
 - `reason`: one of the seven reasons below
 - `message` and `isRetryable`, both derived from the reason
 
