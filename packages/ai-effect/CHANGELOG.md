@@ -1,5 +1,11 @@
 # ai-effect
 
+## 7.2.0
+
+### Minor Changes
+
+- 0dae231: Add `experimental_decide`, an Effect wrapper for the AI SDK's `experimental_decide`. It requires `Ai`, runs `onStart` and `onEnd` as Effects, and fails with an `AiError` whose `method` is `'decide'`. Each call records a `decide {modelId}` span.
+
 ## 7.1.2
 
 ### Patch Changes
